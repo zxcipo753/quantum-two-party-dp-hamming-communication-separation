@@ -1,0 +1,27 @@
+{
+  "title": "Quantum and classical communication for private Hamming estimation",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-27",
+  "version": "1.0.1",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>With a worst-case budget of $\\lceil\\sqrt n\\rceil$ qubits or bits, the minimax expected absolute error for two-party Hamming distance is $\\Theta_\\eps(\\sqrt n)$ or $\\Theta_\\eps(n^{3/4})$, respectively, under retention-robust differential privacy for fixed $\\eps&gt;0$ and any $\\delta\\in[0,1]$. The parties must agree exactly in honest executions, and privacy protects either input against arbitrary interactive quantum deviations by the other party. For $0\\le\\delta\\le\\min\\{1/2,D/n\\}$ with $D$ fixed, and worst-case budget $b\\ge C\\log(2n)$, the respective errors are $\\Theta_{\\eps,D}(\\sqrt n+n/b)$ and $\\Theta_{\\eps,D}(\\sqrt n+n/\\sqrt b)$ without shared resources. Both protocols have pure privacy. A spectral comparison estimates a distributed sign mean while keeping the address registers in place. For $\\delta\\le\\min\\{1/2,D/n\\}$, two coherent observers yield a lower bound of order $\\sqrt n$ even with unlimited communication and only one estimate. Thus the quantum saving is in the communication needed to reach the common accuracy limit.</p><p>Companion code and source archive: https://github.com/zxcipo753/quantum-two-party-dp-hamming-communication-separation</p><p>Version 1.0.1 updates the corresponding-author contact address in the manuscript and attaches the Stage-1 Lean 4 companion archive (quantum-two-party-dp-hamming-lean4-v101.tar.gz: 71/71 verified roots, 27,174 kernel-checked declarations; exact formalization scope documented in SCOPE.md).</p>",
+  "keywords": [
+    "quantum communication complexity",
+    "differential privacy",
+    "two-party privacy",
+    "Hamming distance",
+    "retention-robust privacy"
+  ]
+}
