@@ -1,0 +1,667 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.36in,textheight=8.95in,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{17,73,103}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Qian Peng and Peiwei Wu},
+pdftitle={Quantum and classical communication for private Hamming estimation}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\title{\bfseries Quantum and classical communication\\for private Hamming estimation}
+\author{Qian Peng\thanks{Corresponding author: Qian Peng (pengqian@zxcipo753.org)} and Peiwei Wu}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+With a worst-case budget of $\lceil\sqrt n\rceil$ qubits or bits, the minimax expected absolute error for two-party Hamming distance is $\Theta_\eps(\sqrt n)$ or $\Theta_\eps(n^{3/4})$, respectively, under retention-robust differential privacy for fixed $\eps>0$ and any $\delta\in[0,1]$.
+The parties must agree exactly in honest executions, and privacy protects either input against arbitrary interactive quantum deviations by the other party.
+For $0\le\delta\le\min\{1/2,D/n\}$ with $D$ fixed, and worst-case budget $b\ge C\log(2n)$, the respective errors are
+$\Theta_{\eps,D}(\sqrt n+n/b)$ and $\Theta_{\eps,D}(\sqrt n+n/\sqrt b)$ without shared resources.
+Both protocols have pure privacy. A spectral comparison estimates a distributed sign mean while keeping the address registers in place.
+For $\delta\le\min\{1/2,D/n\}$, two coherent observers yield a lower bound of order $\sqrt n$ even with unlimited communication and only one estimate. Thus the quantum saving is in the communication needed to reach the common accuracy limit.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose two parties want to know how often their binary records disagree.
+Either party may keep a quantum memory, change its messages, or stop early.
+How much must they communicate to attain the best accuracy compatible with protecting each individual bit?
+The distinction between accuracy and the cost of attaining it already appears at error of order $\sqrt n$.
+For a sufficiently large fixed multiple of that error, we will need order $\sqrt n$ qubits or order $n$ classical bits.
+
+Alabi and Khabiboulline~\cite[Definitions 1 and 4, Theorems 7 and 10]{ak} distinguish two observer models.
+Under exact preservation of prescribed messages and nonpreemption, they obtain constant expected error at fixed privacy.
+Under retention-robust (RR) privacy they give a pure protocol with $n+O(\log n)$ bits and error at most
+\[
+  \frac{\sqrt n}{2\sinh(\eps/2)}+\frac{1}{2\sinh^2(\eps/2)}.
+\]
+They ask whether quantum communication can improve RR accuracy. We rule out a smaller order of error for fixed $\eps>0$ and $\delta\le\min\{1/2,D/n\}$ with fixed $D$, while reducing the cost of achieving this order. The lower bound uses deviations allowed by RR, so it does not extend their message-preserving theorem.
+
+\subsection{Model and results}
+Alice and Bob hold classical words $x,y\in\{0,1\}^n$, $n\ge1$.
+Neighbors differ in one bit of one word. With both parties honest their classical outputs must coincide almost surely. For this common real value $Z$ the risk is
+$\sup_{x,y}\E|Z-d_H(x,y)|$.
+Only honest executions carry utility or agreement requirements.
+
+For a corrupted Bob, fix his external input, any finite-dimensional interactive strategy of completely positive trace-preserving maps and any auxiliary state, including private reference registers.
+The strategy and state are identical across adjacent choices of Alice's input and independent of her fresh private coins. The strategy can learn about her word only through the interaction.
+For every such choice the complete terminal states $\rho,\rho'$ must satisfy
+\[
+ \Tr(\rho-e^\eps\rho')_+\le\delta,\qquad
+ \Tr(\rho'-e^\eps\rho)_+\le\delta ,
+\]
+where the subscript denotes the positive part. Equivalently every effect $0\le E\le I$ gives the corresponding scalar inequalities for its two probabilities, by spectral decomposition. Include all retained memory, measurements and any abort flag, without conditioning on completion. Require the same protection with roles exchanged. We take $\eps\ge0$, $0\le\delta\le1$, with $\delta=0$ called pure privacy.
+
+We consider finite protocols of arbitrary length with finite-dimensional registers, unrestricted local operations and private randomness.
+The unassisted parties share neither coins nor entanglement initially. In the public-coin variant an independent finite common seed is free and visible to the observer.
+A fixed schedule specifies message spaces and directions. Budget $b$ is a worst-case bound counting all transmitted qubits, with a bit charged as one qubit. There is no free signal through timing, silence or control information. In a classical protocol the wires carry basis symbols and honest recipients measure them in that basis.
+Write $Q_{\eps,\delta}(n,b)$ and $R_{\eps,\delta}(n,b)$ for infimal risks with quantum and classical communication, respectively. All cost logarithms are binary.
+
+\begin{theorem}\label{thm:main}
+Fix $\eps>0$ and $0\le D<\infty$. For $0\le\delta\le\min\{1/2,D/n\}$ and $b\ge C\log(2n)$ with an absolute $C$,
+\begin{equation}\label{eq:risk}
+\begin{aligned}
+ Q_{\eps,\delta}(n,b)&=\Theta_{\eps,D}\bigl(\sqrt n+n/b\bigr),\\
+ R_{\eps,\delta}(n,b)&=\Theta_{\eps,D}\bigl(\sqrt n+n/\sqrt b\bigr).
+\end{aligned}
+\end{equation}
+With public coins the orders hold for all $b\ge1$. Both upper bounds are pure.
+\end{theorem}
+
+\begin{theorem}\label{thm:cost}
+For each fixed $\eps>0$ there is an $A_\eps$ such that for
+$A_\eps\sqrt n\le a\le n/64$ and every $0\le\delta\le1$, the minimum unassisted costs to achieve risk at most $a$ are, respectively,
+\begin{equation}\label{eq:cost}
+ \Theta_\eps\bigl(\log(2n)+n/a\bigr)
+ \quad\text{and}\quad
+ \Theta_\eps\bigl(\log(2n)+(n/a)^2\bigr).
+\end{equation}
+Public coins remove the logarithmic terms.
+\end{theorem}
+
+The small-slack hypothesis matters when extra communication could otherwise improve accuracy. At lower budgets the following conclusion holds even if privacy is vacuous.
+
+\begin{proposition}\label{prop:small}
+Fix $\eps>0$. For all sufficiently large $n$, uniformly in $\delta\in[0,1]$, the quantum order in~\eqref{eq:risk} holds up to $b=\lceil\sqrt n\rceil$ and the classical order holds up to $b=c_0 n$ for a sufficiently small absolute $c_0>0$, with the same minimum budgets as in Theorem~\ref{thm:main}.
+Thus at $b=\lceil\sqrt n\rceil$ the ratio $Q_{\eps,\delta}/R_{\eps,\delta}$ is $\Theta_\eps(n^{-1/4})$.
+\end{proposition}
+
+At zero communication the common output law can depend on neither input, by holding one party fixed at a time. Distances $0$ and $n$ then force risk $n/2$, achieved by the midpoint.
+
+\subsection{Two obstacles}
+
+\paragraph{A converse without a transcript.}
+McGregor et al.~\cite[Sections 3 and 4.2]{mc} use classical transcript structure for private inner products and Hamming distance. In particular, their partition-bound argument gives a square-root lower bound for sufficiently small constant pure privacy parameter.
+Haitner, Mazor, Silbak and Tsfadia~\cite[Theorem 4.1 and the discussion after Theorem 1.3]{hmst} obtain a classical information-theoretic barrier even on uniform inputs for common-output sign inner product, at fixed $\eps$ and $\delta\le 1/n^2$.
+Since the sign inner product is $n-2d_H$, their probability bound at a sufficiently small constant times $\sqrt n$ also forces expected absolute error $\Omega_\eps(\sqrt n)$ for Hamming distance.
+Our bound allows quantum interaction, needs only one estimate and covers $\delta$ up to a constant times $1/n$.
+
+A quantum message may leave no classical transcript at all.
+Instead we use the ability of a corrupted party to run a coherent computation controlled by a private input label. The two choices of corrupted party constrain opposite marginals of one vector.
+This produces a linear witness for each coordinate. Stacking the witnesses can cost a factor $\sqrt n$ in norm, enough to erase the desired bound.
+A second index register restores the product marginal needed to cut away large singular values. A phase test then detects errors at the square-root scale without assuming a second moment for the estimate.
+
+\paragraph{An upper bound without repeated address transmission.}
+Both parties privately randomize each sign once. The remaining problem is to estimate a mean of sign products to additive accuracy $1/t$.
+In a direct simulation of quantum counting~\cite{bhmt}, each query moves a whole address, as in the distributed application of Huang and Qiu~\cite[pp.~27--32]{hq}.
+Doriguello and Montanaro~\cite{dm} study relative error with simultaneous messages.
+Chakraborty et al.~\cite[Theorems 1.2 and 2.23]{cc} remove simulation overhead for total symmetric Boolean outer functions with prior entanglement and give an approximate distributed reflection. A threshold with a central gap is a partial function, and we need expected numerical loss. Huang and Ye~\cite[Theorem 3.7]{hy} give an unassisted bound $O_q(\min\{n,h_g^{-1}\log n\})$ for fixed-margin restrictions over a fixed alphabet of size $q$, with their joint-type parameter $h_g$.
+
+Our comparison uses a correlated pair of addresses and a constant-size register that specifies a simultaneous permutation or local sign operation.
+A second component of the walk cancels the mean-zero part of the sign vector in an auxiliary spectral identity.
+Only the analysis uses this cancellation vector. The physical protocol starts with the uniform address, pays to distribute it at every comparison, and uses $O(t)$ qubits in total after sampling.
+Sections~\ref{sec:lower}--\ref{sec:cost} prove the two theorems. For weighted distance, Section~\ref{sec:weighted} shows that the privacy term scales with the Euclidean norm of the weights and the public-coin communication term with their sum. Section~\ref{sec:xor} isolates the extra force of exact agreement on one bit.
+
+\section{A privacy lower bound with one estimate}\label{sec:lower}
+
+Write $x_i,y_i\in\{-1,1\}$ for the signs encoding the input bits. For nonnegative weights $c_i$ define
+\[
+ d_c(x,y)=\frac12\sum_{i=1}^n c_i(1-x_i y_i),\qquad
+ M=1+e^{\eps/2},\quad \eta=(64M^2)^{-2},\quad h=(64M^3)^{-1}.
+\]
+The Euclidean norm of the weights is the relevant scale. For example, fixing some coordinates will let us apply a small-slack bound to the remaining ones.
+
+\begin{proposition}\label{prop:floor}
+Suppose both inputs are protected and only Bob's estimate $Z$ is scored.
+For independent uniform words, if $n\delta\le\eta$ and $c\ne0$, then
+\begin{equation}\label{eq:floor}
+ \E|Z-d_c|\ge\frac{\|c\|_2}{4096M^5},\qquad
+ \Pr\{|Z-d_c|\ge hM\|c\|_2\}\ge 3h^2/16.
+\end{equation}
+For unit weights and any $\delta\le1/2$, there are constants $p_\eps,\gamma_\eps>0$ such that
+\[
+ \Pr\{|Z-d_H|\ge\gamma_\eps\sqrt{\min\{n,1/\delta\}}\}\ge p_\eps ,
+\]
+with $1/0=\infty$. Neither bound depends on communication.
+\end{proposition}
+
+To see the idea, consider pure privacy first. We construct local linear maps on Alice's side satisfying $A_i\psi=0$ and $A_iX_j\psi=\Id_{i=j}\psi$, where $X_j$ reads her $j$th sign.
+Thus applying them to the unweighted sign sum times $\psi$ produces the list $(Y_i\psi)_i$ of Bob's signs, whereas an estimate acting only on Bob gives zero. Bob's analogous maps can retrieve the index from this list. This second operation will control the cost of stacking the first family. None of these linear witnesses has to be a physical operation.
+
+\subsection{One vector, two valid comparisons}\label{sec:vector}
+
+Use signs $x_i,y_i\in\{-1,1\}$. Keep a local read-only label for each input. Implement each honest local channel isometrically, keeping all local purifying registers, including copies of measurement outcomes and classical random choices. Later operations use the prescribed controls and leave unused environments alone. Equivalently dilate the finite-dimensional channels on the accessible memory. Keep the classical output coherently in a register with its usual outcome basis. In the following mathematical experiment initialize both input labels in uniform superposition. Write the resulting unit vector as
+\[
+ \psi=2^{-n}\sum_{x,y}|x\rangle_A|y\rangle_B\,\psi_{xy}.
+\]
+Here and below tensor factors are put in the indicated laboratories. Each $\psi_{xy}$ has norm one. Reading the labels and Bob's output gives exactly the uniform-input honest law. Basis messages on classical wires may be copied into private environments on sending and read in the basis on receiving. Such copies enforce the same dephasing after tracing the honest laboratory.
+
+Let $P_x$ be the label projection on Alice's side and $\psi_x=2^{n/2}P_x\psi$. Then $\rho_x=\operatorname{Tr}_A|\psi_x\rangle\langle\psi_x|$ is a legitimate corrupted-Bob view. Bob ignores his external input, creates a private uniform label, and uses his controlled coherent implementation, keeping all of his registers. Alice's input is the \emph{fixed classical} $x$ in this comparison. Replacing Alice's dilations by her original channels does not change Bob's marginal, by tracing each unused environment. This holds also for channels on entangled incoming registers. In particular the local environments in the two comparisons come from the same choice of honest dilations. Thus $\rho_x$ obeys the two ordered DP inequalities. Interchanging the roles gives the corresponding statement for the other marginal of the same $\psi$ conditioned on $y$. No comparison gives the adversary a reference entangled with the protected input.
+
+For a public random seed the same proof uses a coherent state of two matching copies of the seed, with each side's dilations controlled by its copy. Either marginal is block diagonal in the observed seed, exactly as in the public experiment. Equivalently one can include the classical public draw in the protocol. We work with finite-dimensional protocols and finite classical registers, allowing arbitrary finite dimensions and any finite number of rounds. A real estimate can first be clipped to the range of the target and rounded locally to a mesh of width $\zeta$. The original loss is at least the new loss minus $\zeta$ pointwise. Letting $\zeta\downarrow0$ transfers the mean bound and, by continuity from above at a closed threshold, the probability bound.
+
+\subsection{From a neighboring-state comparison to a linear map}
+
+Here is the required purification fact. Suppose unit vectors $p,q$ in possibly different left spaces tensored with the same right space have right marginals $R_p,R_q$ with $\operatorname{Tr}(R_p-\lambda R_q)_+\le\delta$. There is a left map $L$ from the left space of $q$ to that of $p$ with
+\begin{equation}\label{eq:4}
+ \|L\|\le\sqrt\lambda,\qquad \|p-(L\otimes I)q\|\le\sqrt\delta.
+\end{equation}
+Indeed set $\Delta=(R_p-\lambda R_q)_+$ and purify it by a vector $r$ of squared norm at most $\delta$. The vector $\sqrt\lambda q\oplus r$ in a left direct sum has right marginal dominating $R_p$. Expand both vectors in the same right basis. The Gram inequality for the lists of left coefficients (transpose the marginal matrices in this basis) gives a contraction sending the coefficients of the enlarged vector to those of $p$. This follows by taking arbitrary linear combinations, first on the span and then extending by zero. Restrict the contraction to the first summand and multiply by $\sqrt\lambda$. The discarded summand contributes at most $\|r\|$.
+
+Apply~\eqref{eq:4} with $p=\psi_x$, $q=\psi_{x^{(i)}}$, $\lambda=e^\varepsilon$, where the superscript flips bit $i$. Assemble the maps from label $x^{(i)}$ to label $x$ into $F_i$ on Alice. The domain blocks and the range blocks are separately orthogonal. In particular, writing these blocks as $L_x$,
+\[
+ \|(I-F_i)\psi\|^2=2^{-n}\sum_x\|\psi_x-L_x\psi_{x^{(i)}}\|^2\le\delta.
+\]
+With $X_j$ the diagonal sign on Alice's label, this gives
+\begin{equation}\label{eq:5}
+ \|F_i\|\le e^{\varepsilon/2},\qquad
+ \|(I-F_i)\psi\|\le\sqrt\delta,\qquad
+ F_iX_j=(-1)^{[i=j]}X_jF_i .
+\end{equation}
+There are maps $G_i$ with the same properties on Bob, with signs $Y_j$. Define
+\[
+ A_i=\tfrac12 X_i(I-F_i),\qquad B_i=\tfrac12 Y_i(I-G_i).
+\]
+Their norms are at most $M/2$. In particular
+\begin{equation}\label{eq:6}
+ \|B_jY_i\psi-\mathbf 1_{i=j}\psi\|\le\sqrt\delta/2 .
+\end{equation}
+For $i=j$ use $(I+G_i)/2$, and for $i\ne j$ commute $Y_i$ past $G_j$. All maps here are witnesses for inequalities in Hilbert space.
+
+\subsection{Why two index spaces are needed}
+
+Stack $A=\sum_i|i\rangle_I A_i$ and $B=\sum_j|j\rangle_J B_j$.
+Let $P$ be the spectral projection of $AA^*$ on $[0,M^2]$ in $I\otimes\mathcal H_A$, and $Q$ that of $BB^*$ on the same interval in $J\otimes\mathcal H_B$. Thus $\|PA\|,\|QB\|\le M$.
+For any real unit vector $\alpha$ put
+\[
+ v=\sum_i \alpha_i |i\rangle_I Y_i\psi,\qquad
+ w=\sum_i \alpha_i |i\rangle_I|i\rangle_J\psi .
+\]
+Both are unit vectors. By~\eqref{eq:6}, orthogonality of the index pairs gives
+\[
+ \|Bv-w\|^2=\sum_{i,j}\alpha_i^2
+ \|B_jY_i\psi-\Id_{i=j}\psi\|^2\le n\delta/4 .
+\]
+Tracing out $J$ and Bob from $w$ leaves
+$\operatorname{diag}(\alpha_i^2)\otimes\rho_A$, where $\rho_A$ is Alice's marginal of $\psi$.
+Consequently
+\[
+ \|(1-P)w\|^2\le M^{-2}\langle w,AA^*w\rangle
+ =M^{-2}\sum_i\alpha_i^2\Tr(\rho_A A_iA_i^*)\le1/4 .
+\]
+The same estimate holds for $1-Q$. Since the projections act on disjoint spaces, $\|PQw\|^2\ge1-1/4-1/4=1/2$.
+Commuting $P$ past Bob's operations now gives
+\begin{equation}\label{eq:7}
+ M\|Pv\|\ge\|QBPv\|\ge1/\sqrt2-\sqrt{n\delta}/2,
+ \qquad \|Pv\|\ge1/(2M)
+\end{equation}
+when $n\delta\le\eta$.
+
+The product marginal is essential. Take two bits and equal $\alpha_i$.
+Suppose Bob sends independent randomized responses for his two signs at $e^\eps=3$, and the parties output a constant.
+Given two positive reports, each sign has conditional mean $1/2$ and their product has mean $1/4$.
+The conditional off-diagonal index entry of $v$ is therefore $1/8$, although the unconditional index is uniform. The extra copy of the index in $w$ eliminates this dependence.
+
+\subsection{A phase test for absolute loss}
+
+Let $\sigma=\|c\|_2$, $S=\sum_i c_i X_iY_i$, and $T=\sum_i c_i-2Z$ on Bob's output.
+The diagonal output and the read-only labels commute.
+Set $\theta=1/(4M\sigma)$, $U=\exp(\ii\theta S)$ and $V=\exp(\ii\theta T)$.
+Moving $F_i$ through $U$ flips precisely the $i$th summand in the exponent. Subtracting the two phases gives
+\begin{equation}\label{eq:8}
+ A_i U\psi=
+ \ii\sin(\theta c_i)Y_i e^{\ii\theta(S-c_iX_iY_i)}\psi
+ +\tfrac12 X_i e^{\ii\theta(S-2c_iX_iY_i)}(I-F_i)\psi .
+\end{equation}
+The last term has norm at most $\sqrt\delta/2$, as does $A_iV\psi=VA_i\psi$.
+Since the labels retain their uniform independent law,
+\[
+ \|(e^{\ii\theta(S-c_iX_iY_i)}-I)\psi\|
+ \le\theta\|(S-c_iX_iY_i)\psi\|=\theta\sqrt{\sigma^2-c_i^2}.
+\]
+Put $a_i=\sin(\theta c_i)$, $a_*=\|a\|_2$ and use $\alpha_i=a_i/a_*$ in~\eqref{eq:7}.
+The stack of first terms in~\eqref{eq:8} differs from $\ii a_*v$ by at most $a_*\theta\sigma$ in norm.
+Since $0\le\theta c_i\le1$, we have $a_*\ge\theta\sigma/2$. Therefore
+\[
+\begin{aligned}
+ M\|(U-V)\psi\|&\ge\|PA(U-V)\psi\|\\
+ &\ge a_*(\|Pv\|-\theta\sigma)-\sqrt{n\delta}\\
+ &\ge (32M^2)^{-1}-(64M^2)^{-1}=(64M^2)^{-1}.
+\end{aligned}
+\]
+Thus $\|(U-V)\psi\|^2\ge h^2$. This squared norm is the honest expectation of
+$|e^{\ii\theta(S-T)}-1|^2$, which is at most $4\theta\E|Z-d_c|$ since
+$|e^{\ii u}-1|^2\le\min(4,u^2)\le2|u|$.
+On $|Z-d_c|<h/(4\theta)$ the squared phase difference is at most $h^2/4$, and elsewhere it is at most four.
+These two bounds give~\eqref{eq:floor}.
+
+\subsection{Conditioning on arbitrary suffixes}
+
+Suppose first that $\delta\le\eta$ and take $m=\min\{n,\lfloor\eta/\delta\rfloor\}$, with $m=n$ at zero slack.
+Fix \emph{any} two suffixes of length $n-m$. Hardwire them into the protocol and subtract their known contribution from Bob's estimate.
+An attack on the shorter protocol is an allowed attack with those suffixes fixed. The shift leaves the absolute error unchanged.
+Equation~\eqref{eq:floor} thus holds conditionally at scale $\|(c_i)_{i\le m}\|_2$ whenever this is nonzero. One may relabel to take the largest $m$ weights.
+Averaging over the two independent uniform suffixes preserves the probability bound.
+For unit weights $m\ge(\eta/2)\min(n,1/\delta)$.
+
+If $\eta<\delta\le1/2$, fix Bob's input and pair Alice's words along the first coordinate.
+The two distances are consecutive. Threshold Bob's estimate halfway between them and let $p_0,p_1$ be the testing errors, in order of increasing distance.
+Privacy gives $1-p_0\le e^\eps p_1+\delta$, so the average probability of error at least $1/2$ in distance is at least $(1-\delta)/(2e^\eps)$.
+Average over all pairs and Bob's input. Since $\min(n,1/\delta)\le1/\eta$, this proves the remaining assertion of Proposition~\ref{prop:floor}.
+In particular, for $\delta\le\min\{1/2,D/n\}$ the uniform-input mean loss is $\Omega_{\eps,D}(\sqrt n)$.
+
+The lower bound applies to classical protocols as well. In a classical interaction an honest participant measures each wire. Keeping a coherent record of one's private computations yields a mixture over the classical transcript after tracing the other participant's copies. Conditional on the transcript the local state is independent of the protected input. Equivalently, a classical protocol secure against full classical deviations remains private on basis-measured wires against a quantum participant. It induces a classical strategy with the same probabilities of outgoing symbols given each history, and the retained state is a postprocessing of that history.
+
+\section{Randomizing once and sampling locally}\label{sec:sanitize}
+
+First isolate the privacy cost from the cost of evaluating a statistic. Write $s=\tanh(\varepsilon/2)>0$. Each party independently flips each sign with probability $1/(1+e^\varepsilon)$ \emph{once}, obtaining strings $a$ and $b'$ respectively. From then on the protocol has access only to these strings. A single adjacency changes their full local likelihood ratio by at most $e^\varepsilon$. For example, with any fixed corrupted Bob and side state the final state has the form
+\[
+   \sum_a p_x(a)\,\sigma_a
+\]
+with the same $\sigma_a$ for both adjacent experiments. This includes the adversary's memory and any termination flag. Termwise comparison proves pure RR privacy. The same argument works for Alice. This proves both operator inequalities even against a joint measurement of every system retained by the adversary. It is essential that repeated queries reuse the same private string, even for malformed or adaptive messages.
+
+Let $\mu=n^{-1}\sum_i a_i b'_i$. Independence gives
+\[
+ \mathbb E\mu=s^2(1-2d_H/n),\qquad
+ \operatorname{Var}\mu=(1-s^4)/n.
+\]
+If both parties know an estimate $\widehat\mu$, they apply the same public rule $Z=\operatorname{clip}_{[0,n]}(n(1-\widehat\mu/s^2)/2)$. Clipping contracts loss, so the triangle inequality and the standard deviation bound give
+\begin{equation}\label{eq:9}
+ \mathbb E|Z-d_H|\le
+ \frac{\sqrt{n(1-s^4)}+n\,\mathbb E|\widehat\mu-\mu|}{2s^2}.
+\end{equation}
+The list means and final interval midpoints have finite encodings. Both parties apply the same local decoding rule for the fixed privacy parameter.
+
+\paragraph{Consequence for weighted distance.}
+For $\eps>0$ and $\delta\le\min\{1/2,D/n\}$, the unrestricted minimax risk for $d_c$ is
+$\Theta_{\eps,D}(\|c\|_2)$ in both models.
+Indeed, exchange both reported strings and use
+$\frac12\sum_i c_i(1-a_i b'_i/s^2)$.
+Its variance is $(1-s^4)\|c\|_2^2/(4s^4)$ and it is unbiased.
+For the converse, when $\delta\le\eta$ the largest $m$ weights in the suffix argument carry at least $m/n$ of the squared norm, with $m/n$ bounded below in terms of $\eps,D$.
+For $\delta>\eta$ we have $n<D/\eta$, so the same edge test on the largest weight gives scale $\max_i c_i\ge\|c\|_2/\sqrt n$.
+Zero weights throughout give zero loss. We use unit weights until Section~\ref{sec:weighted}.
+
+\subsection{Sampling and the classical protocol}
+
+Fix an integer $t\ge 2$. Use a list of $m=\min(n,t^2)$ positions. If $m=n$, list each position exactly once. Otherwise take pairwise independent samples. With public coins use uniform positions. Without them take a power of two $q$ with $nt\le q<2nt$ and the field of size $q$. Alice sends independent uniform field elements $u,v$ using $2\log q$ bits. At $m$ fixed distinct field points $j$ evaluate $uj+v$ and reduce a fixed integer labeling of the field, $0,\ldots,q-1$, modulo $n$. Two different evaluations are independent and uniform in the field by invertibility of the two-point evaluation map. Each residue has either $\lfloor q/n\rfloor$ or $\lceil q/n\rceil$ preimages, so the sum of absolute deviations from $1/n$ is at most $n/q$. Thus conditional on the private strings the list mean $\mu_m$ satisfies
+\[
+ \mathbb E|\mu_m-\mu|\le 1/t+n/q\le2/t
+\]
+by the variance bound $1/m$ when sampling. The full list incurs zero error. Both sides can form the list locally, and Bob can measure a transmitted seed in the basis before using it.
+
+For the classical protocol Alice sends her $m$ listed signs. Bob returns the count of negative products using $\lceil\log(m+1)\rceil$ bits. This gives $\widehat\mu=\mu_m$ at cost $O(t^2+\log(2n))$. Section~\ref{sec:mean} gives the quantum alternative, costing $O(t+\log(2n))$ including the seed and with $\mathbb E|\widehat\mu-\mu|\le 5/t$. Neither protocol initially shares entanglement. With public coins omit the additive seed cost.
+
+\section{Estimating a distributed sign mean}\label{sec:mean}
+
+\begin{lemma}\label{lem:walk}
+For an integer $t\ge2$, given two lists of signs of equal length $1\le m\le t^2$, the parties can produce a common estimate of the mean of their pointwise products with expected absolute error at most $3/t$, using $O(t)$ qubits in the worst case, with no initial shared resources.
+\end{lemma}
+
+The straightforward simulation of quantum counting passes a $\log m$-qubit address back and forth for each query. We keep two copies of a basis index in a correlated superposition. The parties can permute these registers together with a constant-size instruction. The point of the additional two-dimensional register below is to make the mean control a spectral test \emph{without} implementing a high-precision reflection about the uniform vector.
+
+\subsection{A fixed family of permutations}
+
+For every $m\ge2$ there are $d=64$ permutation matrices $R_\ell$ such that, for
+\[
+ W=\frac1{2d}\sum_{\ell=1}^d(R_\ell+R_\ell^*),\qquad
+ L=I-W,\qquad u=m^{-1/2}\mathbf1,
+\]
+$Lu=0$ and $L\ge (1/32)I$ on $u^\perp$. Both parties can choose the lexicographically first family passing the finite cut test below. This uniform construction places no bound on local computation. For $m=1$ take all permutations to be the identity and interpret the complementary space as zero.
+
+To see existence take independent uniform permutations. For a set $S$ of size $1\le k\le m/2$, put $p=k/m$. Let $J$ count all $dk$ images of its members lying in $S$. For $z\ge1$, expanding the product of $1+(z-1)\mathbf1_{\{\text{image in }S\}}$ gives $\mathbb E z^J\le(1-p+pz)^{dk}$. Indeed $r$ prescribed images in one permutation all land inside with probability $(k)_r/(m)_r\le p^r$ for falling factorials. Markov's inequality with $z=3(1-p)/p$ gives
+\[
+ \Pr[J\ge 3dk/4]\le e^{-dk D(3/4\|p)}
+ \le p^{dk/8},
+\]
+where $D(a\|p)=a\ln(a/p)+(1-a)\ln((1-a)/(1-p))$. For the last bound use $D(3/4\|1/2)=\tfrac34\ln 3-\ln 2>(\ln 2)/8$ and differentiate in $\ln(1/p)$, obtaining derivative $(3/4-p)/(1-p)\ge1/2$ for $D$. The sum over all nonempty sets of size at most $m/2$ is bounded by $\sum_{k\ge1}(e/128)^k<1$, using $\binom mk\le(e/p)^k$. Hence one family satisfies
+$\sum_{i\in S,j\notin S} W_{ij}\ge |S|/4$ for every such set. The inverse permutations have the same crossing counts for each set.
+
+Here is the spectral step for completeness. For nonnegative $f$ supported on at most half the vertices, integrate the cut bound over superlevel sets of $f^2$. This gives
+\[
+ \tfrac12\sum_{ij} W_{ij}|f_i^2-f_j^2|\ge \|f\|^2/4.
+\]
+Cauchy--Schwarz bounds the left side by $\sqrt{\langle f,Lf\rangle}\sqrt{2\|f\|^2}$. For a real mean-zero vector subtract a median and take its positive and negative parts. The sum of their energies is at most the original energy, and the sum of their squared norms is at least the original squared norm. This proves the claimed gap, also for complex vectors by taking real and imaginary parts.
+
+\subsection{Comparing the mean with a threshold}
+
+A direct perturbation of $L$ by a small multiple of the signs could shift an eigenvalue by more than the gap we want to resolve. We need an error proportional to the distance from the threshold, even for arbitrarily close means.
+
+Let $F$ be the diagonal matrix of the products of the listed signs, so $\mu_m=\langle u,Fu\rangle$. Given a threshold $\tau\in[-1,1]$, introduce
+\[
+ K=\begin{pmatrix}
+    \kappa(F-\tau I)&L\\ L&0
+   \end{pmatrix},\qquad
+ \kappa=1/1024,\qquad e=(u,0).
+\]
+Write $L^+$ for the inverse on $u^\perp$ and zero on $u$. The vector
+\[
+ h=(0,-\kappa L^+Fu),\qquad \|h\|\le1/32
+\]
+satisfies the \emph{exact} identity
+\begin{equation}\label{eq:10}
+ K(e+h)=\kappa(\mu_m-\tau)e=:\lambda e.
+\end{equation}
+Only $e$ needs to be prepared. Since $LL^+Fu=Fu-\mu_m u$, the second component of $h$ cancels the entire mean-zero part of $Fu$.
+
+For any eigenvalue $\xi$ and its spectral projection $P_\xi$,
+$(\lambda-\xi)P_\xi e=\xi P_\xi h$. On the set $|\xi-\lambda|>|\lambda|/2$ we have $|\xi|\le3|\xi-\lambda|$. Summing squared norms proves that the spectral mass of $e$ outside the indicated half-width is at most $9/1024$. This includes $\lambda=0$, in which case the exceptional set is all nonzero eigenvalues. In particular if $|\mu_m-\tau|\ge r/4$ with $0<r\le1$, then except for this small mass, the sign of $\xi$ is the desired sign and $|\xi|\ge\kappa r/8$.
+
+\subsection{A constant-cost walk step}
+
+The address is encoded by $|j\rangle\mapsto|j\rangle_A|j\rangle_B$. Alice prepares the uniform correlated address by locally preparing both registers and sending Bob one, at cost $\lceil\log m\rceil$ qubits \emph{per comparison}. The two-component register is Alice's. The span of the encoded basis is invariant under simultaneous permutations and individual diagonal signs. No unknown state is copied. Extend all address permutations by the identity on unused basis points, and assign arbitrary fixed signs there. Unused instructions act by the identity. These conventions and basis measurements of incoming classical symbols specify valid operations even off the honest subspace.
+
+We use a two-dimensional invariant subspace as in qubitization~\cite{lc}. We describe a Hermitian involution $U$ whose compression to a local zero ancilla is $K/4$ on the encoded space. With Pauli matrices $X,Z$ on the component register the expansion of $K$ is
+\[
+ \frac\kappa2 (I+Z)\otimes F
+ -\frac{\kappa\tau}2(I+Z)\otimes I
+ + X\otimes I
+ -\frac1{2d}\sum_\ell X\otimes(R_\ell+R_\ell^*).
+\]
+Put each term in its own instruction, using the coefficient sign as a phase (take $+1$ at zero). Their absolute coefficients sum to $2+\kappa(1+|\tau|)<4$. Fill to four with equally weighted opposite identity instructions. Writing $c_j$ for the resulting signed coefficients, Alice prepares the instruction state $\sum_j\sqrt{|c_j|/4}\,|j\rangle$. Apply the chosen unitary coherently and interchange the labels in each permutation/inverse pair. All other instructions act by Hermitian involutions. This selection with interchange is itself an involution since the two labels act by inverse unitaries. Conjugate by instruction preparation (prepare, select and swap, unprepare) to obtain $U$. The two amplitudes in each swapped pair are equal. Its zero-to-zero block is therefore exactly $K/4$. Explicitly a paired instruction contributes $-X\otimes(R_\ell+R_\ell^*)/(8d)$ after compression.
+
+The instruction register has at most $2d+7=135$ values and fits in eight qubits. Alice can perform her part, send the instruction to Bob to apply his local sign or permutation, and get it back before the label interchange. A coherent control for the whole step adds at most one qubit in each direction. All control registers return to Alice. Thus one controlled step uses at most $2(8+1)=18$ transmitted qubits. Bob does not need to know $\tau$. The address registers stay put. The reflection $2P-I$ about zero instruction acts only on Alice, where $P$ denotes the zero-instruction projection.
+
+For the walk $(2P-I)U$ and an eigenvector of $K$ with eigenvalue $\xi$, let $z$ be its unit embedding with instruction zero. Then $PUz=(\xi/4)z$. The span of $z,Uz$ is invariant because the walk sends $z$ to $(\xi/2)z-Uz$ and $Uz$ to $z$. Its eigenphases $\phi$ satisfy $\cos\phi=\xi/4$. Orthogonal eigenvectors give orthogonal such spans. Thus starting with $e$ and zero instruction gives the spectral weights used in~\eqref{eq:10}, with either phase in a span yielding the same cosine.
+
+\subsection{Precision, tails and a common output}
+
+For one comparison at radius $r$, use Fourier phase estimation with
+$N=\lceil 1024\pi/(\kappa r)\rceil$ time points. Alice prepares a uniform time $j=0,\ldots,N-1$, applies the walk $j$ times coherently using $N-1$ successive controls $j\ge k$, and applies the inverse Fourier transform to time. On measuring $l$ she uses the sign of $\cos(2\pi l/N)$, breaking a tie deterministically. For an eigenphase $\phi$ the probability at circular distance $s>0$ from $N\phi/(2\pi)$ in grid units is
+\[
+ \left|N^{-1}\sum_{j=0}^{N-1}e^{\mathrm{i}j(\phi-2\pi l/N)}\right|^2
+ \le \frac{1}{4s^2}
+\]
+by the geometric sum and $\sin(\pi s/N)\ge2s/N$ on $[0,N/2]$. The probability of distance at least eight is at most $\sum_{k\ge8}2/(4k^2)\le1/14$. Otherwise the cosine error is at most $16\pi/N\le\kappa r/64$. On the good spectral mass the cosine has magnitude at least $\kappa r/32$ whenever the gap promise holds. The probability of a wrong answer is at most $9/1024+1/14<1/8$. Cost is $O(1/r+\log m)$, including preparation.
+
+Start at interval $[-1,1]$, radius $r_0=1$. Let $\beta=5/8$, $r_j=\beta^j$ and $J$ be the least integer with $r_J\le1/t$. At stage $0\le j<J$ take $\tau$ to be the current midpoint. Reinitialize every workspace and address for each trial. Use the majority of $4(J-j)+5$ fresh comparisons at radius $r_j$. On a positive majority keep $[\tau-r_j/4,\tau+r_j]$, and on a negative majority keep $[\tau-r_j,\tau+r_j/4]$. These are nested subintervals with next radius $r_{j+1}$. Send the majority bit to Bob, so both sides can return the final midpoint exactly.
+
+As long as the true mean is in the interval, both choices retain it in the overlap. Elsewhere, conditional on the whole history and the lists, each repetition has failure probability at most $1/8$. With $k$ independent repetitions the majority error is at most $2^k(1/8)^{k/2}=2^{-k/2}\le4^{-(J-j)}$. If the first loss of containment occurs at stage $j$, the ultimate error is at most $2r_j$. Therefore
+\[
+ \mathbb E|\widehat\mu-\mu_m|\le r_J+2\sum_{j<J}r_j4^{-(J-j)}
+ \le r_J\!\left(1+2\sum_{\ell\ge1}(2/5)^\ell\right)
+ \le 3/t.
+\]
+
+\subsection{Worst-case communication}
+Write $k_j=4(J-j)+5$ and $N_j=\lceil1024\pi/(\kappa r_j)\rceil$.
+Let $B_{\rm seed}$ be the number of bits sent to select the list, zero for a full list or with public coins.
+Including the sampling step, an explicit upper bound is
+\[
+ B_{\rm seed}+J+\sum_{j<J} k_j
+ \bigl(\lceil\log m\rceil+18(N_j-1)\bigr).
+\]
+There are at most $1+J+\sum_{j<J}k_j(1+2(N_j-1))$ one-way messages, even if directions are counted separately.
+Excluding the seed, the communication is
+\[
+ O\!\left(J+\sum_{j<J}(J-j+1)(r_j^{-1}+\log m)\right)
+ =O(t+(\log t)^3)=O(t).
+\]
+Indeed $r_J^{-1}<t/\beta$, the weighted geometric series converges, and $m\le t^2$. This proves the lemma. No budget depends on a successful measurement outcome.
+
+\subsection{A shorter route to a strict separation}
+
+For a check independent of the permutation construction, keep the whole address at Alice. The walk $((2|u\rangle\langle u|-I)F)$ on that address has phases with cosine $\mu_m$ by the same two-vector argument, with the reflection local. Implement a controlled $F$ by sending the address and a control to Bob and receiving them back after his sign operation. Fourier estimation with $O(1/r_j)$ points and the same interval procedure costs $O(t\log(2t))$ using the sampled list. This already separates the two models at budget $O(\sqrt n\log(2n))$ for fixed $\varepsilon$. The constant-cost walk is needed here to obtain the tighter upper bound in~\eqref{eq:risk}.
+
+\section{Communication converses and matching budgets}\label{sec:cost}
+
+Both reductions ignore privacy and allow Bob alone to output.
+Repeated coordinates need not preserve adjacency. We use bits in $\{0,1\}$ and write $|x|$ for Hamming weight.
+
+\subsection{Quantum communication}
+For risk $a\le n/64$, set $L=\max(1,\lceil 6a\rceil)$, $k=\lfloor n/L\rfloor$. Repeat each input coordinate of a $k$-bit instance $L$ times and pad with equal bits. Rounding the estimated distance divided by $L$ to the nearest integer recovers the exact distance with failure probability at most $2a/L\le1/3$. Alice sends her weight modulo four in two additional bits. Bob can now compute the mod-two inner product from
+\[
+ 2|x\wedge y|=|x|+|y|-d_H(x,y).
+\]
+This costs $\Omega(k)$ qubits. To see this in the unassisted model, expand a purified protocol through $q$ qubit transmissions in the computational basis. Its output state is a sum of at most $2^q$ product vectors $\alpha_j(x)\otimes\beta_j(y)$. Each transmitted qubit at most doubles the number of terms. For a local signed output observable on Bob (possibly depending on his input), the expectation matrix $C$ has rank at most $4^q$ by expanding the two indices in the quadratic form. All entries have magnitude at most one. The usual fixed communication schedule is sufficient, with basis measurements purified locally. A message-length or control symbol needed by the other party is counted in the protocol.
+
+For $N=2^k$ the matrix $H_{xy}=(-1)^{x\cdot y}$ satisfies $HH^*=NI$. Average success at least $2/3$ gives
+\[
+ N^2/3\le \langle H,C\rangle
+ \le\sqrt N\,\|C\|_*
+ \le N^{3/2}\sqrt{\operatorname{rank}C}.
+\]
+Here $\|\cdot\|_*$ is the sum of singular values, and $\|C\|_F\le N$.
+Public coins can first be fixed to preserve average success on independent uniform inputs.
+Thus $b+2\ge(k-\log 9)/2$.
+Since $k\ge n/(2L)$ and $L\le1+6a$, this implies $(b+1)(1+a)=\Omega(n)$.
+In Theorem~\ref{thm:main}, Proposition~\ref{prop:floor} gives $a=\Omega_{\eps,D}(\sqrt n)$, so we may absorb the additive one in $1+a$.
+In Theorem~\ref{thm:cost} we already have $a\ge1$ by choosing $A_\eps\ge1$.
+For $a>n/64$ the bound $a=\Omega(n/b)$ is immediate for $b\ge1$.
+
+\subsection{Classical communication}
+We use the randomized Gap-Hamming theorem of Chakrabarti and Regev~\cite[Theorem 2.6 in the preprint]{cr}.
+Distinguishing distance at most $k/2-\sqrt k$ from distance strictly above $k/2+\sqrt k$ with error at most $1/3$ requires $\Omega(k)$ bits, even with interaction and public randomness.
+Independent private tapes can also be drawn from disjoint parts of the public random tape.
+For $\sqrt n\le a\le n/64$ take
+\[
+ k=\left\lfloor(n/(12a))^2\right\rfloor,\qquad L=\lfloor n/k\rfloor .
+\]
+Repeat the $k$ coordinates $L$ times and pad with equal bits. The gap from $Lk/2$ is at least $L\sqrt k\ge n/(2\sqrt k)\ge6a$. Thresholding the estimate solves the decision promise by Markov's inequality. Hence $b=\Omega((n/a)^2)$. For $n\ge4096$ the same reduction at $a=\sqrt n$ works for risk below $\sqrt n$ and gives $b=\Omega(n)$. For $n<4096$ the privacy lower bound alone covers $n/\sqrt b\le64\sqrt n$. The finite small instances in the nonempty range have $k\ge28$ and require at least one bit since Bob can be held fixed at both extremes. If the risk exceeds $n/64$ the claimed risk lower bound follows directly for $b\ge1$. When $b=\Omega(n)$ use the privacy lower bound to cover the $n/\sqrt b$ term.
+
+\subsection{Initial coordination without public coins}
+For $a\le n/64$ choose a binary code of size $N\ge 2^{c n}$ and minimum distance at least $n/4$. Greedy packing suffices because each deleted ball contains at most $2^{H_2(1/4)n}$ words by the binomial formula, with $H_2$ binary entropy. With codewords as inputs the event $Z<n/8$ has probability at least $7/8$ on the diagonal and at most $1/8$ off it. The rows of this probability matrix lie in the unit ball of its real row space with the infinity norm, and are pairwise at distance at least $3/4$. Disjoint balls of radius $1/3$ around them fit in a ball of radius $4/3$. Writing $r$ for this rank and comparing volumes gives $N\le4^r$. The product-vector expansion above bounds this rank by $4^b$ for unassisted quantum protocols, and also for unassisted classical protocols. Thus $b=\Omega(\log(2n))$, with the smallest cases covered by the need to send at least one bit. This packing argument does not condition away shared public coins.
+
+\subsection{Proof of Theorems~\ref{thm:main} and~\ref{thm:cost}}
+Combining~\eqref{eq:9} with the sampling bound and Lemma~\ref{lem:walk} gives risk at most
+\[
+ \frac{\sqrt{n(1-s^4)}+5n/t}{2s^2}
+\]
+at costs bounded by $C_0(t+\log(2n))$ and $C_0(t^2+\log(2n))$, respectively.
+Choose $C$ large enough to reserve at most half the budget for the logarithmic term and take
+$t=\lfloor b/(2C_0)\rfloor$ or $t=\lfloor\sqrt{b/(2C_0)}\rfloor$ as appropriate, with $t\ge2$.
+In particular the quantum choice at the literal budget $\lceil\sqrt n\rceil$ uses a sufficiently small constant times $\sqrt n$ for all sufficiently large $n$.
+The constants in the phase grid are large.
+With public coins bounded budgets too small for these choices are covered by the constant midpoint.
+For~\eqref{eq:cost}, take $A_\eps\ge\max\{1,\sqrt{1-s^4}/s^2\}$ and $t=\lceil 5n/(s^2a)\rceil$ so the two error contributions are each at most $a/2$.
+The lower bounds hold simultaneously for every eligible protocol, and the maximum of two nonnegative bounds is at least half their sum.
+This proves both theorems.
+
+\paragraph{Proof of Proposition~\ref{prop:small}.}
+The same pure upper bounds apply for any slack.
+For $1\le b\le\lceil\sqrt n\rceil$, the parity reduction gives $1+a=\Omega(n/b)$ if $a\le n/64$. Since $n/b$ tends to infinity uniformly in this range, $a=\Omega(n/b)$.
+In the classical model, risk below $\sqrt n$ would force $b\ge c_1 n$ for some absolute $c_1>0$ by the relaxed Gap-Hamming reduction. Take $c_0<\min\{1,c_1\}$.
+For $\sqrt n\le a\le n/64$ the same reduction yields $a=\Omega(n/\sqrt b)$.
+Larger risks satisfy the respective bounds immediately. Each communication term dominates $\sqrt n$ up to constants in the stated range.\hfill$\square$
+
+\subsection{Weighted distance with public coins}\label{sec:weighted}
+
+The two contributions to the loss have different scales for unequal weights.
+The privacy term reflects the variance of independent reports. The communication term reflects the total weight that a sample can represent.
+
+\begin{proposition}\label{prop:weighted}
+Let $c\ne0$ be a publicly known nonnegative weight vector, $W=\|c\|_1$ and $\sigma=\|c\|_2$. Under the privacy hypotheses of Theorem~\ref{thm:main}, the public-coin quantum and classical minimax risks for $d_c$ at $b\ge1$ are respectively
+\[
+ \Theta_{\eps,D}(\sigma+W/b)
+ \quad\text{and}\quad
+ \Theta_{\eps,D}(\sigma+W/\sqrt b).
+\]
+\end{proposition}
+\begin{proof}
+After the same private randomization, sample $t^2$ indices independently with probabilities $c_i/W$, including when $t^2>n$.
+Conditional on the reports, the sample mean differs from $\sum_i c_i a_i b'_i/W$ by at most $1/t$ in expected absolute value.
+The classical exchange or Lemma~\ref{lem:walk} gives total mean error at most $4/t$.
+Rescaling as in~\eqref{eq:9} bounds distance loss by
+$(\sigma\sqrt{1-s^4}+4W/t)/(2s^2)$.
+The same budget choices as before apply, with midpoint $W/2$ for bounded budgets.
+These are finite public draws. Alternatively, probabilities rounded to a common dyadic denominator with total absolute discrepancy at most $1/t$ change only the constant.
+
+For the converse let $a$ be a protocol's risk and put $A=\max\{a,\sigma\}$.
+Section~\ref{sec:sanitize} gives $A=O_{\eps,D}(a)$.
+If $W<64A$ this already suffices. Otherwise we transfer a $k$-bit instance $x,y$ to the weighted problem.
+Independently for each $i\le n$ draw a public uniform $J_i\in\{1,\ldots,k\}$ and supply the bits $x_{J_i},y_{J_i}$ at position $i$.
+Use fresh protocol coins independent of this assignment.
+For fixed $x,y$ and $p=d_H(x,y)/k$, the resulting weighted distance $D'$ satisfies
+\[
+ \E D'=Wp,\qquad \operatorname{Var}D'=p(1-p)\sigma^2.
+\]
+Consequently the protocol estimate differs from $Wp$ by at most $a+\sigma/2\le3A/2$ in mean absolute loss.
+
+For the quantum reduction choose $k=\lfloor W/(12A)\rfloor$. Rounding $kZ/W$ to the nearest integer fails with probability at most $(3A/2)/(W/(2k))\le1/4$.
+The modulo-four reduction gives $b+1=\Omega(k)$, whence $a=\Omega_{\eps,D}(W/b)$.
+For the classical reduction take $k=\lfloor(W/(12A))^2\rfloor$.
+On the Gap-Hamming promise $|Wp-W/2|\ge W/\sqrt k\ge12A$, so the threshold test fails with probability at most $1/8$.
+This gives $b=\Omega(k)$ and $a=\Omega_{\eps,D}(W/\sqrt b)$.
+The reduction uses only accuracy on fixed weighted inputs, so it requires no privacy guarantee for the random assignment.
+\end{proof}
+
+The unassisted coordination bound for unit weights need not scale with the ambient dimension here. A single positive weight leaves just a one-bit problem, regardless of the number of zero weights.
+
+\section{One coordinate and the role of agreement}\label{sec:xor}
+
+For a single coordinate, the classical randomized-response optimum for XOR remains optimal over all pure RR quantum protocols with exact common output.
+Write $\lambda=e^\varepsilon$ and $s=(\lambda-1)/(\lambda+1)$.
+The success probability $(1+\lambda^2)/(1+\lambda)^2$ and the rule of taking the XOR of independent randomized reports are classical
+\cite[Section 3.4, Theorem 4 and Figure 2]{gmps}.
+Kairouz, Oh and Viswanath give the parity bound for more parties
+\cite[Corollary 3.10]{kov}.
+
+Real estimates give no advantage in that classical comparison.
+Clip the estimate to $z\in[0,1]$ and draw a bit of mean $z$.
+For a target $d\in\{0,1\}$ the conditional probability of error is $|z-d|$.
+At unlimited cost one party can draw and send this bit.
+Both honest views already contain $z$, so appending the bit is a randomized postprocessing of either honest view.
+This reduction to the classical lower bound concerns honest views only.
+It gives no license to disclose an honest output after an arbitrary deviation.
+
+\begin{proposition}\label{prop:xor}
+For $n=1$ and $\delta=0$, at unrestricted communication the common-output minimax absolute loss in both models is
+\[
+ \frac{1-s^2}{2}=\frac{2\lambda}{(1+\lambda)^2}.
+\]
+If only Bob needs an output, the corresponding optimum is $1/(1+\lambda)$.
+\end{proposition}
+\begin{proof}
+Use the uniform vector of Section~\ref{sec:vector}.
+Let $P_A,P_B$ project onto its two Schmidt supports. We claim
+\[
+ \|P_A X_1P_A\|\le s,\qquad \|P_B Y_1P_B\|\le s.
+\]
+Contract $\psi$ against a bra $\langle b|$ on Bob, obtaining $u$ on Alice.
+The squared norms of the two sign components of $u$ are
+$c_\pm=\langle b|\rho_\pm|b\rangle/2$ for Bob's two conditional states.
+Pure privacy gives $c_+\le\lambda c_-$ and $c_-\le\lambda c_+$.
+Hence $|\langle u,X_1u\rangle|=|c_+-c_-|\le s\|u\|^2$,
+including when both vanish. By the Schmidt decomposition such contractions fill Alice's support.
+The second bound follows by interchanging the parties.
+
+Clip both outputs to $[0,1]$ and denote their local observables $1-2Z$ by $V_A,V_B$.
+Agreement gives $V_B\psi=V_A\psi$. The left expression belongs to Alice's support tensored with Bob's whole space, and the right expression has the reverse property.
+Thus both $\psi$ and $V_B\psi$ belong to the product of the supports.
+We can compress both signs in $\langle\psi,X_1Y_1V_B\psi\rangle$.
+Its absolute value is at most $s^2$ since $\|V_B\psi\|\le1$.
+For the binary target the uniform mean loss is
+$(1-\langle\psi,X_1Y_1V_B\psi\rangle)/2$.
+Exchanging two independent randomized reports and returning their mismatch attains equality on every input by Section~\ref{sec:sanitize}.
+
+With Bob alone, fix his input and let $z_0,z_1$ be the means of his clipped output at distances zero and one. Risk $a$ implies $1-a\le z_1\le\lambda z_0\le\lambda a$ by pure privacy.
+Alice can attain equality by sending just her randomized report, which Bob compares with his own input. His input never leaves his laboratory.
+\end{proof}
+
+\section{Scope}
+
+For fixed positive $\eps$, the same proof works with any fixed cap on $\delta$ below one, with constants also depending on that cap.
+For larger $n\delta$ the scale $\sqrt{\min(n,1/\delta)}$ in Proposition~\ref{prop:floor} can fall below the error of our protocol.
+The bounds do not determine the general unrestricted risk there, the optimal dependence on varying $\eps$, or the entire unassisted curve below $C\log(2n)$.
+At $\eps=\delta=0$ the common output law is constant along every input edge, so the minimax risk is $n/2$.
+
+\paragraph{Computational checks.}
+The accompanying script tests finite examples of the purification and projection arguments, weighted phases, randomized reports, spectral comparison, walk readout and reductions, including the random assignment of weighted coordinates.
+The bounds for arbitrary strategies, dimensions and input lengths follow analytically.
+The construction allows unrestricted local computation, including a finite search for permutations and exact local unitaries.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, selected the target problems, directed the investigation, and oversaw the verification and manuscript preparation. Computational proof exploration, verification scripts, and manuscript drafting were assisted by Antigravity and Codex; the authors take full responsibility for the mathematical correctness and exposition of the paper, and reviewed all proofs and statements during editing.
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{12}
+\raggedright
+\bibitem{ak}
+D. Alabi and E. T. Khabiboulline.
+\href{https://arxiv.org/abs/2610.02113}{Quantum advantage for two-party differential privacy}.
+Preprint, arXiv:2610.02113, 2026.
+
+\bibitem{bhmt}
+G. Brassard, P. H{\o}yer, M. Mosca and A. Tapp.
+\href{https://doi.org/10.1090/conm/305/05215}{Quantum amplitude amplification and estimation}.
+In \emph{Quantum Computation and Information}, Contemporary Mathematics 305, 53--74, 2002.
+
+\bibitem{cr}
+A. Chakrabarti and O. Regev.
+\href{https://doi.org/10.1137/120861072}{An optimal lower bound on the communication complexity of Gap-Hamming-Distance}.
+\emph{SIAM Journal on Computing} 41(5), 1299--1317, 2012.
+\href{https://arxiv.org/pdf/1009.3460\#page=9}{Preprint with theorem numbering}.
+
+\bibitem{cc}
+S. Chakraborty, A. Chattopadhyay, P. H{\o}yer, N. S. Mande, M. Paraashar and R. de Wolf.
+\href{https://arxiv.org/abs/2012.05233}{The role of symmetry in quantum query-to-communication simulation}.
+arXiv:2012.05233, 2020.
+
+\bibitem{dm}
+J. F. Doriguello and A. Montanaro.
+\href{https://arxiv.org/abs/1810.12808}{Quantum sketching protocols for Hamming distance and beyond}.
+\emph{Physical Review A} 99(6), 062331, 2019.
+\href{https://doi.org/10.1103/PhysRevA.106.059901}{Erratum}, 106(5), 059901, 2022.
+
+\bibitem{gmps}
+V. Goyal, I. Mironov, O. Pandey and A. Sahai.
+\href{https://doi.org/10.1007/978-3-642-40041-4_17}{Accuracy-privacy tradeoffs for two-party differentially private protocols}.
+In \emph{CRYPTO 2013}, 298--315, 2013.
+Author manuscript titled \href{https://www3.cs.stonybrook.edu/~omkant/2pdp.pdf}{On the geometry of two-party differentially-private protocols}.
+
+\bibitem{hmst}
+I. Haitner, N. Mazor, J. Silbak and E. Tsfadia.
+\href{https://doi.org/10.1145/3519935.3519982}{On the complexity of two-party differential privacy}.
+In \emph{STOC 2022}, 1392--1405, 2022.
+\href{https://arxiv.org/abs/2108.07664}{Full paper}.
+
+\bibitem{hq}
+H. Huang and D. Qiu.
+\href{https://arxiv.org/abs/2511.04945}{Distributed quantum approximate counting algorithm}.
+arXiv:2511.04945, 2025.
+
+\bibitem{hy}
+Y. Huang and Z. Ye.
+\href{https://arxiv.org/abs/2609.40116}{Quantum advantage of permutation-invariant functions in communication complexity}.
+arXiv:2609.40116, 2026.
+
+\bibitem{kov}
+P. Kairouz, S. Oh and P. Viswanath.
+\href{https://arxiv.org/abs/1407.1546}{Differentially private multi-party computation: Optimality of non-interactive randomized response}.
+arXiv:1407.1546, 2014.
+
+\bibitem{lc}
+G. H. Low and I. L. Chuang.
+\href{https://doi.org/10.22331/q-2019-07-12-163}{Hamiltonian simulation by qubitization}.
+\emph{Quantum} 3, 163, 2019.
+
+\bibitem{mc}
+A. McGregor, I. Mironov, T. Pitassi, O. Reingold, K. Talwar and S. Vadhan.
+\href{https://www.cs.toronto.edu/~toni/Papers/2dplimits.pdf}{The limits of two-party differential privacy}.
+Electronic Colloquium on Computational Complexity, TR11-106, 2011.
+\end{thebibliography}
+\endgroup
+\end{document}
